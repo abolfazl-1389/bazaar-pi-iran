@@ -1,1 +1,123 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#54218c">
+<title>بازار پای ایرانی</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f6f3fa;color:#292333}
+header{background:#54218c;color:white;padding:25px 16px;text-align:center}
+header h1{margin:0 0 10px;font-size:25px}
+header p{margin:0;font-size:14px}
+.container{max-width:850px;margin:auto;padding:18px}
+.search{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:15px;margin-bottom:18px}
+h2{font-size:19px;color:#54218c}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:white;border-radius:14px;padding:17px;box-shadow:0 2px 9px #0000000c}
+.card h3{margin:0 0 12px}
+.price{color:#16834b;font-weight:bold}
+.muted{color:#777;font-size:13px}
+button{background:#54218c;color:white;border:0;padding:12px 18px;border-radius:9px;cursor:pointer;font-size:14px}
+input,select{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ddd;border-radius:9px;font-size:14px}
+form{background:white;padding:18px;border-radius:14px}
+footer{text-align:center;padding:25px;color:#777;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>💜 بازار پای ایرانی</h1>
+<p>بازار آنلاین محصولات کشاورزی ایران</p>
+<p>خرید مستقیم از کشاورز | فروش بدون واسطه</p>
+</header>
+
+<main class="container">
+<h2>🔎 جستجوی محصولات</h2>
+<input class="search" id="search" placeholder="نام محصول را وارد کنید...">
+
+<h2>🌾 آخرین آگهی‌های کشاورزی</h2>
+<div class="products" id="products">
+<div class="card">
+<h3>کنجد سیاه افزر</h3>
+<p class="muted">افزر، قیروکارزین، فارس</p>
+<p class="price">۳۵۰,۰۰۰ تومان / کیلوگرم</p>
+<p class="muted">محصول تمیز و آماده فروش</p>
+</div>
+<div class="card">
+<h3>خرمای زاهدی</h3>
+<p class="muted">فارس</p>
+<p class="price">تماس با فروشنده</p>
+<p class="muted">محصول باغدار</p>
+</div>
+<div class="card">
+<h3>خرمای خاصویی</h3>
+<p class="muted">قیروکارزین، فارس</p>
+<p class="price">تماس با فروشنده</p>
+<p class="muted">عرضه مستقیم</p>
+</div>
+</div>
+
+<h2>📢 ثبت آگهی فروش محصول</h2>
+<form id="adForm">
+<label>نام محصول</label>
+<input id="name" required placeholder="مثلاً خرمای زاهدی">
+<label>نام شهر یا منطقه</label>
+<input id="place" required placeholder="مثلاً افزر، فارس">
+<label>قیمت هر کیلو (تومان)</label>
+<input id="price" type="number" required placeholder="قیمت محصول">
+<label>شماره تماس فروشنده</label>
+<input id="phone" type="tel" required placeholder="شماره تماس">
+<button type="submit">ثبت آگهی</button>
+</form>
+</main>
+
+<footer>
+بازار پای ایرانی 💜
+<br>حمایت از کشاورزان و تولیدکنندگان ایران
+</footer>
+
+<script>
+const form=document.getElementById('adForm');
+const products=document.getElementById('products');
+const search=document.getElementById('search');
+
+form.addEventListener('submit',function(e){
+e.preventDefault();
+const name=document.getElementById('name').value;
+const place=document.getElementById('place').value;
+const price=document.getElementById('price').value;
+const phone=document.getElementById('phone').value;
+
+const card=document.createElement('div');
+card.className='card';
+
+const title=document.createElement('h3');
+title.textContent=name;
+const location=document.createElement('p');
+location.className='muted';
+location.textContent=place;
+const amount=document.createElement('p');
+amount.className='price';
+amount.textContent=Number(price).toLocaleString('fa-IR')+' تومان / کیلوگرم';
+const contact=document.createElement('p');
+contact.className='muted';
+contact.textContent='تماس: '+phone;
+
+card.append(title,location,amount,contact);
+products.prepend(card);
+form.reset();
+alert('آگهی به فهرست این صفحه اضافه شد');
+});
+
+search.addEventListener('input',function(){
+const query=search.value.trim();
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.textContent.includes(query)?'block':'none';
+});
+});
+</script>
+</body>
+</html>
